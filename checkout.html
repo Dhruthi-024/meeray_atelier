@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Meeray Atelier</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .checkout-container {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px;
+            font-family: Arial;
+        }
+
+        .checkout-container h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .payment-options label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .place-order-btn {
+            background: black;
+            color: white;
+            padding: 12px;
+            border: none;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="checkout-container">
+
+        <h2>Checkout</h2>
+
+        <form id="checkoutForm">
+
+            <h3>Contact Information</h3>
+
+            <div class="form-group">
+                <input type="text" placeholder="Full Name" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="form-group">
+                <input type="tel" placeholder="Phone Number" required>
+            </div>
+
+            <h3>Shipping Address</h3>
+
+            <div class="form-group">
+                <textarea placeholder="Full Address" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <input type="text" placeholder="City" required>
+            </div>
+
+            <div class="form-group">
+                <input type="text" placeholder="State" required>
+            </div>
+
+            <div class="form-group">
+                <input type="text" placeholder="Pincode" required>
+            </div>
+
+            <h3>Payment Method</h3>
+
+            <div class="payment-options">
+
+                <label>
+                    <input type="radio" name="payment" value="upi" required>
+                    UPI
+                </label>
+
+                <label>
+                    <input type="radio" name="payment" value="card">
+                    Credit / Debit Card
+                </label>
+
+                <label>
+                    <input type="radio" name="payment" value="cod">
+                    Cash on Delivery
+                </label>
+
+            </div>
+
+            <button type="submit" class="place-order-btn">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        document.getElementById("checkoutForm").addEventListener("submit", function (e) {
+
+            e.preventDefault()
+
+            alert("Order placed successfully!")
+
+            localStorage.removeItem("cart")
+
+            window.location.href = "index.html"
+
+        })
+
+    </script>
+
+</body>
+
+</html>

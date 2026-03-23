@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Order Confirmed</title>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8LSYRL9KDY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8LSYRL9KDY');
+    </script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 100px;
+        }
+
+        .success {
+            font-size: 28px;
+            color: green;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="success">
+        ✅ Your Order Has Been Placed Successfully!
+    </div>
+
+    <p>Thank you for shopping with Meeray Atelier.</p>
+
+    <button onclick="goHome()">Continue Shopping</button>
+
+    <script>
+        // Read cart data prior to clearing
+        let cart = JSON.parse(localStorage.getItem('meerayCart')) || [];
+        let totalVal = 0;
+        let items = [];
+        
+        cart.forEach((item, index) => {
+            totalVal += parseFloat(item.price);
+            items.push({
+                item_id: item.id,
+                item_name: item.name,
+                price: parseFloat(item.price),
+                quantity: 1
+            });
+        });
+
+        // Fire GTM Purchase Event
+        if (items.length > 0) {
+            gtag('event', 'purchase', {
+                transaction_id: 'T_' + new Date().getTime(),
+                value: totalVal,
+                currency: 'INR',
+                items: items
+            });
+        }
+
+        // Clear local storage
+        localStorage.removeItem("meerayCart");
+        
+        // Navigation function
+        function goHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>

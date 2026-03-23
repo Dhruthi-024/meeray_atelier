@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment | Meeray Atelier</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+
+        .payment-option {
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: black;
+            color: white;
+            padding: 12px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Select Payment Method</h2>
+
+        <form id="paymentForm">
+
+            <div class="payment-option">
+                <input type="radio" name="payment" value="upi" required> UPI
+            </div>
+
+            <div class="payment-option">
+                <input type="radio" name="payment" value="card"> Credit / Debit Card
+            </div>
+
+            <div class="payment-option">
+                <input type="radio" name="payment" value="cod"> Cash on Delivery
+            </div>
+
+            <button type="submit">Place Order</button>
+
+        </form>
+
+    </div>
+
+    <script>
+        document.getElementById("paymentForm").addEventListener("submit", function (e) {
+
+            e.preventDefault()
+
+            const payment = document.querySelector('input[name="payment"]:checked').value
+
+            localStorage.setItem("meerayPayment", payment)
+
+            window.location.href = "order-success.html"
+
+        })
+    </script>
+
+</body>
+
+</html>
